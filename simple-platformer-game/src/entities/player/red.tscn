@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dcksi5yjn0upw"]
+
+[ext_resource type="Script" uid="uid://bsbw2evfxnwo5" path="res://src/entities/player/red.gd" id="1_si17b"]
+[ext_resource type="Script" uid="uid://cdibqpp045hgm" path="res://src/components/state_machine.gd" id="2_1mcpp"]
+[ext_resource type="Texture2D" uid="uid://dor5m0g8u05p6" path="res://assets/textures/red/red-idle.png" id="2_4w10n"]
+[ext_resource type="Script" uid="uid://clbixhg06takc" path="res://src/entities/player/states/red_idle_state.gd" id="3_4w10n"]
+[ext_resource type="Script" uid="uid://dald4b32h6qvx" path="res://src/entities/player/states/red_run_state.gd" id="4_py0w0"]
+[ext_resource type="Script" uid="uid://d140rno1ckh3t" path="res://src/entities/player/states/red_jump_state.gd" id="5_kyi61"]
+[ext_resource type="Script" uid="uid://cwoje2gk62kvt" path="res://src/entities/player/states/red_dash_state.gd" id="6_elg1c"]
+[ext_resource type="Script" uid="uid://d0hcrxvd2e4w8" path="res://src/entities/player/states/red_slam_state.gd" id="7_u6tsg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_si17b"]
+radius = 6.0
+height = 14.0
+
+[node name="Red" type="CharacterBody2D" unique_id=1174816949]
+script = ExtResource("1_si17b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1498684291]
+texture = ExtResource("2_4w10n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1468922062]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_si17b")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1578460236 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_1mcpp")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=346581044]
+script = ExtResource("3_4w10n")
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=1343300473]
+script = ExtResource("4_py0w0")
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1798076752]
+script = ExtResource("5_kyi61")
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=1819424165]
+script = ExtResource("6_elg1c")
+
+[node name="Slam" type="Node" parent="StateMachine" unique_id=340614908]
+script = ExtResource("7_u6tsg")
